@@ -396,4 +396,12 @@ app.post("/games/delete/:id", (req, res) => {
   res.redirect('/games');
 });
 
+// プロ野球選手のプロフィール管理
+// NPBの2026年シーズン終了時の選手情報を初期データとして使用する
+const players = [
+  { id: 1, name: "坂本 勇人", team: "読売ジャイアンツ", uniformNumber: "6", position: "内野手" },
+  { id: 2, name: "近本 光司", team: "阪神タイガース", uniformNumber: "5", position: "外野手" },
+  { id: 3, name: "山田 哲人", team: "東京ヤクルトスワローズ", uniformNumber: "1", position: "内野手" }
+];
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
