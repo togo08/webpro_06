@@ -96,6 +96,23 @@ stateDiagram-v2
 
 追加・更新フォームでは，メモ以外の入力項目を必須とする．発売年は正の整数，調理時間は0以上の整数とする．入力に誤りがあればフォームに理由を表示する．指定されたIDが見つからないときは404を返す．
 
+### ゲーム作品の情報管理の実装
+
+データは `app5.js` の `games` 配列に保持する．登録時に `nextGameId` の値をIDとして割り当て，登録のたびに1増やす．サーバが動作している間は，削除したIDを新しい作品に再利用しない．詳細・編集・削除では，URLで指定されたIDと配列内の各作品のIDを比較し，対象の作品を探す．
+
+| リソース | テンプレートまたは処理の詳細 |
+| --- | --- |
+| GET `/games` | `views/games.ejs` でタイトル，対応機種，ジャンルを表示する．タイトルのリンクから詳細へ移動する． |
+| GET `/games/create` | `views/games_form.ejs` で空の登録フォームを表示する． |
+| POST `/games` | `title`，`platform`，`genre`，`releaseYear` を受け取り，入力を確認して配列に新しい作品を追加する． |
+| GET `/games/:id` | `views/games_detail.ejs` で指定作品のIDを含む全項目を表示する． |
+| GET `/games/edit/:id` | `views/games_form.ejs` で対象作品の編集前の値を表示する． |
+| POST `/games/update/:id` | 登録と同じ4項目を受け取り，IDを保ったまま対象作品の値を変更する． |
+| GET `/games/confirm-delete/:id` | `views/games_delete.ejs` で対象のタイトルと対応機種を表示し，削除の実行またはキャンセルを選べるようにする． |
+| POST `/games/delete/:id` | `splice()` で指定作品を配列から1件削除する． |
+
+登録・更新時は文字列の前後の空白を取り除き，空欄がないか確認する．発売年は `Number()` で数値に変換し，`Number.isSafeInteger()` で正確に扱える整数かを確認した上で，1以上か判定する．誤った入力の場合はHTTPステータス400を返してフォームに入力値と理由を表示する．対象のIDが存在しない場合は404を返す．
+
 ## ソースコードの管理
 
 授業用リポジトリ [togo08/webpro_06](https://github.com/togo08/webpro_06) で管理する．
