@@ -337,4 +337,46 @@ app.get("/games/:id", (req, res) => {
   res.render('games_detail', { data: games[index] });
 });
 
+app.get("/games/edit/:id", (req, res) => {
+  const index = findGameIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('ゲーム作品が見つかりません．');
+  }
+  const game = games[index];
+  res.render('games_form', {
+    heading: 'ゲーム作品の編集',
+    action: '/games/update/' + game.id,
+    data: game,
+    error: '',
+    submitLabel: '更新',
+    cancelUrl: '/games/' + game.id
+  });
+});
+
+app.post("/games/update/:id", (req, res) => {
+  const index = findGameIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('ゲーム作品が見つかりません．');
+  }
+  const game = games[index];
+  const data = readGameForm(req.body);
+  const error = gameFormError(data);
+  if (error) {
+    return res.status(400).render('games_form', {
+      heading: 'ゲーム作品の編集',
+      action: '/games/update/' + game.id,
+      data: data,
+      error: error,
+      submitLabel: '更新',
+      cancelUrl: '/games/' + game.id
+    });
+  }
+
+  game.title = data.title;
+  game.platform = data.platform;
+  game.genre = data.genre;
+  game.releaseYear = Number(data.releaseYear);
+  res.redirect('/games');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
