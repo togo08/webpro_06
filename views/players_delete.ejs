@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>プロ野球選手の削除確認</title>
+</head>
+<body>
+  <h1>プロ野球選手の削除確認</h1>
+  <p><%= data.name %>（<%= data.team %>）を削除しますか？</p>
+  <form action="/players/delete/<%= data.id %>" method="post">
+    <input type="submit" value="削除する" disabled>
+    <a href="/players/<%= data.id %>">キャンセル</a>
+  </form>
+</body>
+</html>
