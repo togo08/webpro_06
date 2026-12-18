@@ -404,4 +404,8 @@ const players = [
   { id: 3, name: "山田 哲人", team: "東京ヤクルトスワローズ", uniformNumber: "1", position: "内野手" }
 ];
 
+app.get("/players", (req, res) => {
+  res.render('players', { data: players });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

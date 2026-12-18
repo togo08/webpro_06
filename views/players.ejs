@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>プロ野球選手の一覧</title>
+</head>
+<body>
+  <h1>プロ野球選手の一覧</h1>
+  <% if (data.length === 0) { %>
+    <p>登録された選手はありません．</p>
+  <% } else { %>
+    <table border="1">
+      <tr><th>選手名</th><th>所属球団</th><th>背番号</th></tr>
+      <% for (const row of data) { %>
+        <tr>
+          <td><%= row.name %></td>
+          <td><%= row.team %></td>
+          <td><%= row.uniformNumber %></td>
+        </tr>
+      <% } %>
+    </table>
+  <% } %>
+</body>
+</html>
