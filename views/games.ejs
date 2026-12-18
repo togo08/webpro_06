@@ -13,7 +13,7 @@
       <tr><th>タイトル</th><th>対応機種</th><th>ジャンル</th></tr>
       <% for (const row of data) { %>
         <tr>
-          <td><%= row.title %></td>
+          <td><a href="/games/<%= row.id %>"><%= row.title %></a></td>
           <td><%= row.platform %></td>
           <td><%= row.genre %></td>
         </tr>

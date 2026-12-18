@@ -254,4 +254,22 @@ app.get("/games", (req, res) => {
   res.render('games', { data: games });
 });
 
+// URLで指定された作品IDから配列内の位置を調べる
+function findGameIndex(id) {
+  for (let i = 0; i < games.length; i++) {
+    if (String(games[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+app.get("/games/:id", (req, res) => {
+  const index = findGameIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('ゲーム作品が見つかりません．');
+  }
+  res.render('games_detail', { data: games[index] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

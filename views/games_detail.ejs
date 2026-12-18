@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %>の詳細</title>
+</head>
+<body>
+  <h1><%= data.title %>の詳細</h1>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>タイトル</td><td><%= data.title %></td></tr>
+    <tr><td>対応機種</td><td><%= data.platform %></td></tr>
+    <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+    <tr><td>発売年</td><td><%= data.releaseYear %>年</td></tr>
+  </table>
+  <p><a href="/games">ゲーム作品の一覧へ戻る</a></p>
+</body>
+</html>
