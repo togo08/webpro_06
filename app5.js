@@ -379,4 +379,12 @@ app.post("/games/update/:id", (req, res) => {
   res.redirect('/games');
 });
 
+app.get("/games/confirm-delete/:id", (req, res) => {
+  const index = findGameIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('ゲーム作品が見つかりません．');
+  }
+  res.render('games_delete', { data: games[index] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
