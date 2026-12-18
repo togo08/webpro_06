@@ -113,6 +113,29 @@ stateDiagram-v2
 
 登録・更新時は文字列の前後の空白を取り除き，空欄がないか確認する．発売年は `Number()` で数値に変換し，`Number.isSafeInteger()` で正確に扱える整数かを確認した上で，1以上か判定する．誤った入力の場合はHTTPステータス400を返してフォームに入力値と理由を表示する．対象のIDが存在しない場合は404を返す．
 
+### プロ野球選手のプロフィール管理の実装
+
+データは `app5.js` の `players` 配列に保持する．登録時に `nextPlayerId` の値をIDとして割り当て，登録のたびに1増やす．サーバが動作している間は，削除したIDを新しい選手に再利用しない．詳細・編集・削除では，URLで指定された選手IDから配列内の対象データを探す．
+
+| リソース | テンプレートまたは処理の詳細 |
+| --- | --- |
+| GET `/players` | `views/players.ejs` で選手名，所属球団，背番号を表示する．選手名のリンクから詳細へ移動する． |
+| GET `/players/create` | `views/players_form.ejs` で空の登録フォームを表示する． |
+| POST `/players` | `name`，`team`，`uniformNumber`，`position` を受け取り，入力を確認して配列に新しい選手を追加する． |
+| GET `/players/:id` | `views/players_detail.ejs` で指定選手のIDを含む全項目を表示する． |
+| GET `/players/edit/:id` | `views/players_form.ejs` で対象選手の編集前の値を表示する． |
+| POST `/players/update/:id` | 登録と同じ4項目を受け取り，IDを保ったまま対象選手の値を変更する． |
+| GET `/players/confirm-delete/:id` | `views/players_delete.ejs` で対象の選手名と所属球団を表示し，削除の実行またはキャンセルを選べるようにする． |
+| POST `/players/delete/:id` | `splice()` で指定選手を配列から1件削除する． |
+
+登録・更新時は4項目とも前後の空白を取り除き，空欄がないか確認する．背番号は文字列のまま保持するため，`00` などの表記も保存できる．誤った入力の場合はHTTPステータス400を返してフォームに入力値と理由を表示する．対象のIDが存在しない場合は404を返す．
+
+初期データはNPB公式サイトに掲載されている2026年シーズン終了時の選手情報を参照した．
+
+- [坂本勇人](https://npb.jp/bis/players/51955114.html)
+- [近本光司](https://npb.jp/bis/players/71075138.html)
+- [山田哲人](https://npb.jp/bis/players/91895133.html)
+
 ## ソースコードの管理
 
 授業用リポジトリ [togo08/webpro_06](https://github.com/togo08/webpro_06) で管理する．
