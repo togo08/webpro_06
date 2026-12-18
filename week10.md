@@ -1,6 +1,6 @@
 # 第10回 京葉線アプリのページ遷移
 
-`node app5.js` でサーバを起動し、ブラウザで `http://localhost:8080/keiyo2` を開く。
+`node app5.js` でサーバを起動し，ブラウザで `http://localhost:8080/keiyo2` を開く．
 
 ```mermaid
 stateDiagram-v2
@@ -30,4 +30,4 @@ stateDiagram-v2
     Delete --> List: 削除後の一覧へ戻る
 ```
 
-`:number` は駅データの配列内の位置で、駅IDとは別に扱う。削除の確認画面では駅名と駅コードを表示し、実行時には対象の駅IDも照合する。
+`:number` は駅データの配列内の位置で，駅IDとは別に扱う．削除の確認画面では駅名と駅コードを表示し，実行時には対象の駅IDも照合する．
