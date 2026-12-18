@@ -243,4 +243,11 @@ app.get("/books_add", (req, res) => {
   res.render('books', { data: books });
 });
 
+// ゲーム作品の情報管理
+const games = [
+  { id: 1, title: "スーパーマリオブラザーズ", platform: "ファミリーコンピュータ", genre: "アクション", releaseYear: 1985 },
+  { id: 2, title: "マリオカート8 デラックス", platform: "Nintendo Switch", genre: "レース", releaseYear: 2017 },
+  { id: 3, title: "あつまれ どうぶつの森", platform: "Nintendo Switch", genre: "シミュレーション", releaseYear: 2020 }
+];
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
