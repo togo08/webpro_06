@@ -546,4 +546,11 @@ app.post("/players/delete/:id", (req, res) => {
   res.redirect('/players');
 });
 
+// 作りたい料理の候補管理
+const recipes = [
+  { id: 1, name: "親子丼", ingredients: "鶏肉，卵，玉ねぎ，ご飯", minutes: 20, note: "先に玉ねぎと鶏肉を切っておく．" },
+  { id: 2, name: "カレーライス", ingredients: "豚肉，じゃがいも，にんじん，玉ねぎ，カレールー，ご飯", minutes: 45, note: "野菜を下準備しておく．" },
+  { id: 3, name: "野菜炒め", ingredients: "キャベツ，もやし，にんじん，豚肉", minutes: 15, note: "" }
+];
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
