@@ -557,4 +557,22 @@ app.get("/recipes", (req, res) => {
   res.render('recipes', { data: recipes });
 });
 
+// URLで指定された料理IDから配列内の位置を調べる
+function findRecipeIndex(id) {
+  for (let i = 0; i < recipes.length; i++) {
+    if (String(recipes[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+app.get("/recipes/:id", (req, res) => {
+  const index = findRecipeIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('料理が見つかりません．');
+  }
+  res.render('recipes_detail', { data: recipes[index] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

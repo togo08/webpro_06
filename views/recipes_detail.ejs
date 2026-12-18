@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>の詳細</title>
+</head>
+<body>
+  <h1><%= data.name %>の詳細</h1>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>料理名</td><td><%= data.name %></td></tr>
+    <tr><td>主な材料</td><td><%= data.ingredients %></td></tr>
+    <tr><td>調理時間</td><td><%= data.minutes %>分</td></tr>
+    <tr><td>メモ</td><td><%= data.note || 'なし' %></td></tr>
+  </table>
+  <p><a href="/recipes">料理の一覧へ戻る</a></p>
+</body>
+</html>
