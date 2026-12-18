@@ -408,4 +408,22 @@ app.get("/players", (req, res) => {
   res.render('players', { data: players });
 });
 
+// URLで指定された選手IDから配列内の位置を調べる
+function findPlayerIndex(id) {
+  for (let i = 0; i < players.length; i++) {
+    if (String(players[i].id) === id) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+app.get("/players/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('選手が見つかりません．');
+  }
+  res.render('players_detail', { data: players[index] });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

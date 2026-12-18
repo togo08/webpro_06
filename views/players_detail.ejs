@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>のプロフィール</title>
+</head>
+<body>
+  <h1><%= data.name %>のプロフィール</h1>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>所属球団</td><td><%= data.team %></td></tr>
+    <tr><td>背番号</td><td><%= data.uniformNumber %></td></tr>
+    <tr><td>主なポジション</td><td><%= data.position %></td></tr>
+  </table>
+  <p><a href="/players">選手の一覧へ戻る</a></p>
+</body>
+</html>

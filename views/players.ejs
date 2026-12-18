@@ -13,7 +13,7 @@
       <tr><th>選手名</th><th>所属球団</th><th>背番号</th></tr>
       <% for (const row of data) { %>
         <tr>
-          <td><%= row.name %></td>
+          <td><a href="/players/<%= row.id %>"><%= row.name %></a></td>
           <td><%= row.team %></td>
           <td><%= row.uniformNumber %></td>
         </tr>
