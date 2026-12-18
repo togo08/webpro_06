@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= heading %></title>
+</head>
+<body>
+  <h1><%= heading %></h1>
+  <% if (error) { %>
+    <p role="alert"><%= error %></p>
+  <% } %>
+  <form action="<%= action %>" method="post">
+    <p>
+      <label for="title">タイトル</label><br>
+      <input type="text" id="title" name="title" value="<%= data.title %>" required>
+    </p>
+    <p>
+      <label for="platform">対応機種</label><br>
+      <input type="text" id="platform" name="platform" value="<%= data.platform %>" required>
+    </p>
+    <p>
+      <label for="genre">ジャンル</label><br>
+      <input type="text" id="genre" name="genre" value="<%= data.genre %>" required>
+    </p>
+    <p>
+      <label for="releaseYear">発売年（西暦）</label><br>
+      <input type="number" id="releaseYear" name="releaseYear" value="<%= data.releaseYear %>" min="1" step="1" required>
+    </p>
+    <input type="submit" value="<%= submitLabel %>">
+    <a href="<%= cancelUrl %>">キャンセル</a>
+  </form>
+</body>
+</html>

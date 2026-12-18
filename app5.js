@@ -250,6 +250,14 @@ const games = [
   { id: 3, title: "あつまれ どうぶつの森", platform: "Nintendo Switch", genre: "シミュレーション", releaseYear: 2020 }
 ];
 
+// 削除後もIDを使い回さない
+let nextGameId = 1;
+for (const game of games) {
+  if (game.id >= nextGameId) {
+    nextGameId = game.id + 1;
+  }
+}
+
 app.get("/games", (req, res) => {
   res.render('games', { data: games });
 });
@@ -263,6 +271,63 @@ function findGameIndex(id) {
   }
   return -1;
 }
+
+function readGameForm(body = {}) {
+  const data = {};
+  for (const field of ["title", "platform", "genre", "releaseYear"]) {
+    data[field] = typeof body[field] === "string" ? body[field].trim() : "";
+  }
+  return data;
+}
+
+function gameFormError(data) {
+  if (!data.title || !data.platform || !data.genre || !data.releaseYear) {
+    return 'タイトル，対応機種，ジャンル，発売年はすべて必須です．';
+  }
+  const year = Number(data.releaseYear);
+  if (!Number.isSafeInteger(year) || year < 1) {
+    return '発売年は1以上の整数を入力してください．';
+  }
+  return '';
+}
+
+// /games/:id より先に新規登録画面のルートを登録する
+app.get("/games/create", (req, res) => {
+  res.render('games_form', {
+    heading: 'ゲーム作品の新規登録',
+    action: '/games',
+    data: { title: '', platform: '', genre: '', releaseYear: '' },
+    error: '',
+    submitLabel: '登録',
+    cancelUrl: '/games'
+  });
+});
+
+app.post("/games", (req, res) => {
+  const data = readGameForm(req.body);
+  const error = gameFormError(data);
+  if (error) {
+    return res.status(400).render('games_form', {
+      heading: 'ゲーム作品の新規登録',
+      action: '/games',
+      data: data,
+      error: error,
+      submitLabel: '登録',
+      cancelUrl: '/games'
+    });
+  }
+
+  const newdata = {
+    id: nextGameId,
+    title: data.title,
+    platform: data.platform,
+    genre: data.genre,
+    releaseYear: Number(data.releaseYear)
+  };
+  games.push(newdata);
+  nextGameId += 1;
+  res.redirect('/games');
+});
 
 app.get("/games/:id", (req, res) => {
   const index = findGameIndex(req.params.id);
