@@ -250,4 +250,8 @@ const games = [
   { id: 3, title: "あつまれ どうぶつの森", platform: "Nintendo Switch", genre: "シミュレーション", releaseYear: 2020 }
 ];
 
+app.get("/games", (req, res) => {
+  res.render('games', { data: games });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ゲーム作品の一覧</title>
+</head>
+<body>
+  <h1>ゲーム作品の一覧</h1>
+  <% if (data.length === 0) { %>
+    <p>登録されたゲーム作品はありません．</p>
+  <% } else { %>
+    <table border="1">
+      <tr><th>タイトル</th><th>対応機種</th><th>ジャンル</th></tr>
+      <% for (const row of data) { %>
+        <tr>
+          <td><%= row.title %></td>
+          <td><%= row.platform %></td>
+          <td><%= row.genre %></td>
+        </tr>
+      <% } %>
+    </table>
+  <% } %>
+</body>
+</html>
