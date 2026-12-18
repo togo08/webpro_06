@@ -690,4 +690,13 @@ app.get("/recipes/confirm-delete/:id", (req, res) => {
   res.render('recipes_delete', { data: recipes[index] });
 });
 
+app.post("/recipes/delete/:id", (req, res) => {
+  const index = findRecipeIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('料理が見つかりません．');
+  }
+  recipes.splice(index, 1);
+  res.redirect('/recipes');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
