@@ -404,6 +404,14 @@ const players = [
   { id: 3, name: "山田 哲人", team: "東京ヤクルトスワローズ", uniformNumber: "1", position: "内野手" }
 ];
 
+// 削除後もIDを使い回さない
+let nextPlayerId = 1;
+for (const player of players) {
+  if (player.id >= nextPlayerId) {
+    nextPlayerId = player.id + 1;
+  }
+}
+
 app.get("/players", (req, res) => {
   res.render('players', { data: players });
 });
@@ -417,6 +425,59 @@ function findPlayerIndex(id) {
   }
   return -1;
 }
+
+function readPlayerForm(body = {}) {
+  const data = {};
+  for (const field of ["name", "team", "uniformNumber", "position"]) {
+    data[field] = typeof body[field] === "string" ? body[field].trim() : "";
+  }
+  return data;
+}
+
+function playerFormError(data) {
+  if (!data.name || !data.team || !data.uniformNumber || !data.position) {
+    return '選手名，所属球団，背番号，主なポジションはすべて必須です．';
+  }
+  return '';
+}
+
+// /players/:id より先に新規登録画面のルートを登録する
+app.get("/players/create", (req, res) => {
+  res.render('players_form', {
+    heading: 'プロ野球選手の新規登録',
+    action: '/players',
+    data: { name: '', team: '', uniformNumber: '', position: '' },
+    error: '',
+    submitLabel: '登録',
+    cancelUrl: '/players'
+  });
+});
+
+app.post("/players", (req, res) => {
+  const data = readPlayerForm(req.body);
+  const error = playerFormError(data);
+  if (error) {
+    return res.status(400).render('players_form', {
+      heading: 'プロ野球選手の新規登録',
+      action: '/players',
+      data: data,
+      error: error,
+      submitLabel: '登録',
+      cancelUrl: '/players'
+    });
+  }
+
+  const newdata = {
+    id: nextPlayerId,
+    name: data.name,
+    team: data.team,
+    uniformNumber: data.uniformNumber,
+    position: data.position
+  };
+  players.push(newdata);
+  nextPlayerId += 1;
+  res.redirect('/players');
+});
 
 app.get("/players/:id", (req, res) => {
   const index = findPlayerIndex(req.params.id);

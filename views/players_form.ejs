@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= heading %></title>
+</head>
+<body>
+  <h1><%= heading %></h1>
+  <% if (error) { %>
+    <p role="alert"><%= error %></p>
+  <% } %>
+  <form action="<%= action %>" method="post">
+    <p>
+      <label for="name">選手名</label><br>
+      <input type="text" id="name" name="name" value="<%= data.name %>" required>
+    </p>
+    <p>
+      <label for="team">所属球団</label><br>
+      <input type="text" id="team" name="team" value="<%= data.team %>" required>
+    </p>
+    <p>
+      <label for="uniformNumber">背番号</label><br>
+      <input type="text" id="uniformNumber" name="uniformNumber" value="<%= data.uniformNumber %>" required>
+    </p>
+    <p>
+      <label for="position">主なポジション</label><br>
+      <input type="text" id="position" name="position" value="<%= data.position %>" required>
+    </p>
+    <input type="submit" value="<%= submitLabel %>">
+    <a href="<%= cancelUrl %>">キャンセル</a>
+  </form>
+</body>
+</html>
