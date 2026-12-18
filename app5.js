@@ -553,4 +553,8 @@ const recipes = [
   { id: 3, name: "野菜炒め", ingredients: "キャベツ，もやし，にんじん，豚肉", minutes: 15, note: "" }
 ];
 
+app.get("/recipes", (req, res) => {
+  res.render('recipes', { data: recipes });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
