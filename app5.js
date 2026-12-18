@@ -553,6 +553,14 @@ const recipes = [
   { id: 3, name: "野菜炒め", ingredients: "キャベツ，もやし，にんじん，豚肉", minutes: 15, note: "" }
 ];
 
+// 削除後もIDを使い回さない
+let nextRecipeId = 1;
+for (const recipe of recipes) {
+  if (recipe.id >= nextRecipeId) {
+    nextRecipeId = recipe.id + 1;
+  }
+}
+
 app.get("/recipes", (req, res) => {
   res.render('recipes', { data: recipes });
 });
@@ -566,6 +574,63 @@ function findRecipeIndex(id) {
   }
   return -1;
 }
+
+function readRecipeForm(body = {}) {
+  const data = {};
+  for (const field of ["name", "ingredients", "minutes", "note"]) {
+    data[field] = typeof body[field] === "string" ? body[field].trim() : "";
+  }
+  return data;
+}
+
+function recipeFormError(data) {
+  if (!data.name || !data.ingredients || !data.minutes) {
+    return '料理名，主な材料，調理時間は必須です．';
+  }
+  const minutes = Number(data.minutes);
+  if (!Number.isSafeInteger(minutes) || minutes < 0) {
+    return '調理時間は0以上の整数を入力してください．';
+  }
+  return '';
+}
+
+// /recipes/:id より先に新規登録画面のルートを登録する
+app.get("/recipes/create", (req, res) => {
+  res.render('recipes_form', {
+    heading: '料理候補の新規登録',
+    action: '/recipes',
+    data: { name: '', ingredients: '', minutes: '', note: '' },
+    error: '',
+    submitLabel: '登録',
+    cancelUrl: '/recipes'
+  });
+});
+
+app.post("/recipes", (req, res) => {
+  const data = readRecipeForm(req.body);
+  const error = recipeFormError(data);
+  if (error) {
+    return res.status(400).render('recipes_form', {
+      heading: '料理候補の新規登録',
+      action: '/recipes',
+      data: data,
+      error: error,
+      submitLabel: '登録',
+      cancelUrl: '/recipes'
+    });
+  }
+
+  const newdata = {
+    id: nextRecipeId,
+    name: data.name,
+    ingredients: data.ingredients,
+    minutes: Number(data.minutes),
+    note: data.note
+  };
+  recipes.push(newdata);
+  nextRecipeId += 1;
+  res.redirect('/recipes');
+});
 
 app.get("/recipes/:id", (req, res) => {
   const index = findRecipeIndex(req.params.id);

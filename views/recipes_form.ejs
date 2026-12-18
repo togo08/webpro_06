@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= heading %></title>
+</head>
+<body>
+  <h1><%= heading %></h1>
+  <% if (error) { %>
+    <p role="alert"><%= error %></p>
+  <% } %>
+  <form action="<%= action %>" method="post">
+    <p>
+      <label for="name">料理名</label><br>
+      <input type="text" id="name" name="name" value="<%= data.name %>" required>
+    </p>
+    <p>
+      <label for="ingredients">主な材料</label><br>
+      <input type="text" id="ingredients" name="ingredients" value="<%= data.ingredients %>" required>
+    </p>
+    <p>
+      <label for="minutes">調理時間（分）</label><br>
+      <input type="number" id="minutes" name="minutes" value="<%= data.minutes %>" min="0" step="1" required>
+    </p>
+    <p>
+      <label for="note">メモ（任意）</label><br>
+      <input type="text" id="note" name="note" value="<%= data.note %>">
+    </p>
+    <input type="submit" value="<%= submitLabel %>">
+    <a href="<%= cancelUrl %>">キャンセル</a>
+  </form>
+</body>
+</html>
