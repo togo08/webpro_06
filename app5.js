@@ -487,4 +487,46 @@ app.get("/players/:id", (req, res) => {
   res.render('players_detail', { data: players[index] });
 });
 
+app.get("/players/edit/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('選手が見つかりません．');
+  }
+  const player = players[index];
+  res.render('players_form', {
+    heading: 'プロ野球選手の編集',
+    action: '/players/update/' + player.id,
+    data: player,
+    error: '',
+    submitLabel: '更新',
+    cancelUrl: '/players/' + player.id
+  });
+});
+
+app.post("/players/update/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('選手が見つかりません．');
+  }
+  const player = players[index];
+  const data = readPlayerForm(req.body);
+  const error = playerFormError(data);
+  if (error) {
+    return res.status(400).render('players_form', {
+      heading: 'プロ野球選手の編集',
+      action: '/players/update/' + player.id,
+      data: data,
+      error: error,
+      submitLabel: '更新',
+      cancelUrl: '/players/' + player.id
+    });
+  }
+
+  player.name = data.name;
+  player.team = data.team;
+  player.uniformNumber = data.uniformNumber;
+  player.position = data.position;
+  res.redirect('/players');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
