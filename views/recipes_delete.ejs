@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>料理候補の削除確認</title>
+</head>
+<body>
+  <h1>料理候補の削除確認</h1>
+  <p><%= data.name %>（<%= data.minutes %>分）を削除しますか？</p>
+  <form action="/recipes/delete/<%= data.id %>" method="post">
+    <input type="submit" value="削除する" disabled>
+    <a href="/recipes/<%= data.id %>">キャンセル</a>
+  </form>
+</body>
+</html>
