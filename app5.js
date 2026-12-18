@@ -537,4 +537,13 @@ app.get("/players/confirm-delete/:id", (req, res) => {
   res.render('players_delete', { data: players[index] });
 });
 
+app.post("/players/delete/:id", (req, res) => {
+  const index = findPlayerIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('選手が見つかりません．');
+  }
+  players.splice(index, 1);
+  res.redirect('/players');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
