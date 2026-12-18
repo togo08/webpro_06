@@ -640,4 +640,46 @@ app.get("/recipes/:id", (req, res) => {
   res.render('recipes_detail', { data: recipes[index] });
 });
 
+app.get("/recipes/edit/:id", (req, res) => {
+  const index = findRecipeIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('料理が見つかりません．');
+  }
+  const recipe = recipes[index];
+  res.render('recipes_form', {
+    heading: '料理候補の編集',
+    action: '/recipes/update/' + recipe.id,
+    data: recipe,
+    error: '',
+    submitLabel: '更新',
+    cancelUrl: '/recipes/' + recipe.id
+  });
+});
+
+app.post("/recipes/update/:id", (req, res) => {
+  const index = findRecipeIndex(req.params.id);
+  if (index === -1) {
+    return res.status(404).send('料理が見つかりません．');
+  }
+  const recipe = recipes[index];
+  const data = readRecipeForm(req.body);
+  const error = recipeFormError(data);
+  if (error) {
+    return res.status(400).render('recipes_form', {
+      heading: '料理候補の編集',
+      action: '/recipes/update/' + recipe.id,
+      data: data,
+      error: error,
+      submitLabel: '更新',
+      cancelUrl: '/recipes/' + recipe.id
+    });
+  }
+
+  recipe.name = data.name;
+  recipe.ingredients = data.ingredients;
+  recipe.minutes = Number(data.minutes);
+  recipe.note = data.note;
+  res.redirect('/recipes');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -14,6 +14,7 @@
     <tr><td>調理時間</td><td><%= data.minutes %>分</td></tr>
     <tr><td>メモ</td><td><%= data.note || 'なし' %></td></tr>
   </table>
+  <p><a href="/recipes/edit/<%= data.id %>">編集</a></p>
   <p><a href="/recipes">料理の一覧へ戻る</a></p>
 </body>
 </html>
