@@ -136,6 +136,23 @@ stateDiagram-v2
 - [近本光司](https://npb.jp/bis/players/71075138.html)
 - [山田哲人](https://npb.jp/bis/players/91895133.html)
 
+### 作りたい料理の候補管理の実装
+
+データは `app5.js` の `recipes` 配列に保持する．登録時に `nextRecipeId` の値をIDとして割り当て，登録のたびに1増やす．サーバが動作している間は，削除したIDを新しい料理に再利用しない．詳細・編集・削除では，URLで指定された料理IDから配列内の対象データを探す．
+
+| リソース | テンプレートまたは処理の詳細 |
+| --- | --- |
+| GET `/recipes` | `views/recipes.ejs` で料理名と調理時間を分単位で表示する．料理名のリンクから詳細へ移動する． |
+| GET `/recipes/create` | `views/recipes_form.ejs` で空の登録フォームを表示する． |
+| POST `/recipes` | `name`，`ingredients`，`minutes`，`note` を受け取り，入力を確認して配列に新しい料理候補を追加する． |
+| GET `/recipes/:id` | `views/recipes_detail.ejs` で指定料理のIDを含む全項目を表示する． |
+| GET `/recipes/edit/:id` | `views/recipes_form.ejs` で対象料理の編集前の値を表示する． |
+| POST `/recipes/update/:id` | 登録と同じ4項目を受け取り，IDを保ったまま対象料理の値を変更する． |
+| GET `/recipes/confirm-delete/:id` | `views/recipes_delete.ejs` で対象の料理名と調理時間を表示し，削除の実行またはキャンセルを選べるようにする． |
+| POST `/recipes/delete/:id` | `splice()` で指定料理を配列から1件削除する． |
+
+登録・更新時は各文字列の前後の空白を取り除き，料理名，主な材料，調理時間が入力されているか確認する．調理時間は `Number()` で数値に変換し，`Number.isSafeInteger()` で正確に扱える整数かを確認した上で，0以上か判定する．メモは任意で，詳細画面ではメモが空欄の場合に「なし」と表示する．誤った入力の場合はHTTPステータス400を返してフォームに入力値と理由を表示する．対象のIDが存在しない場合は404を返す．
+
 ## ソースコードの管理
 
 授業用リポジトリ [togo08/webpro_06](https://github.com/togo08/webpro_06) で管理する．
